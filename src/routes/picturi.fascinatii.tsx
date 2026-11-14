@@ -23,7 +23,7 @@ function Page() {
       heading={{ ro: "Fascinații", en: "Fascinations", it: "Fascinazioni" }}
       series={fascinationsSeriesInfo}
       works={fascinations.filter(isPublished)}
-      emptySlots={2}
+      emptySlots={1}
     />
   );
 }

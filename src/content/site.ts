@@ -40,6 +40,7 @@ import acrilicSelectat03 from "@/assets/acrilic_selectat_03.jpeg";
 import acuarela01 from "@/assets/acuarela_01.jpeg";
 import acuarela02 from "@/assets/acuarela_02.jpeg";
 import acuarela03 from "@/assets/acuarela_03.jpeg";
+import fascinatieSimbol from "@/assets/fascinatie_simbol.jpeg";
 import grafica01 from "@/assets/grafica_01.jpeg";
 import grafica02 from "@/assets/grafica_02.jpeg";
 import grafica03 from "@/assets/grafica_03.jpeg";
@@ -469,11 +470,12 @@ export const graphicSeriesInfo: SeriesInfo = {
   },
 };
 
-/** Fascinații · 1–2 lucrări în curs. Imaginile reale nu au fost încă furnizate; NU se inventează. */
+/** Fascinații · lucrări în curs. Prima lucrare: „Simbol", ulei pe pânză, 100 × 120 cm. */
 export const fascinationsSeriesInfo: SeriesInfo = {
   title: { ro: "Fascinații", en: "Fascinations", it: "Fascinazioni" },
-  technique: { ro: "Lucrare în curs", en: "Work in progress", it: "Opera in corso" },
-  techniqueLong: { ro: "Lucrare în curs", en: "Work in progress", it: "Opera in corso" },
+  technique: { ro: "Ulei pe pânză", en: "Oil on canvas", it: "Olio su tela" },
+  techniqueLong: { ro: "Ulei pe pânză", en: "Oil on canvas", it: "Olio su tela" },
+  size: { ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" },
   intro: {
     ro: "„Sunt lucruri care mă atrag fără să știu imediat de ce. O formă, o culoare, un detaliu. Le privesc, mă privesc și jocul începe.”",
     en: "“There are things that draw me in without my knowing right away why. A shape, a colour, a detail. I look at them, I look at myself, and the game begins.”",
@@ -481,7 +483,15 @@ export const fascinationsSeriesInfo: SeriesInfo = {
   },
 };
 
-export const fascinations: Artwork[] = [];
+export const fascinations: Artwork[] = [
+  {
+    id: "fasc-01",
+    src: fascinatieSimbol,
+    title: { ro: "Simbol", en: "Simbol", it: "Simbol" },
+    published: true,
+    featured: false,
+  },
+];
 
 export const graphics: Artwork[] = [
   { id: "gr-01", src: grafica01, originalSrc: panzaClient04, title: null, published: true, featured: false },
