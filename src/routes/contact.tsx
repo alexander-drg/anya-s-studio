@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Scrie-i Brîndușei Nicolescu: Desen Fractal, terapie craniosacrală sau orice altă întrebare. Trieste, Italia și București, România.",
+          "Scrie-i artistei Brîndușa Nicolescu. Trieste, Italia și București, România.",
       },
       { property: "og:title", content: "Contact · Brîndușa Nicolescu" },
       {
@@ -26,14 +26,12 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const subjects = ["Desen Fractal", "Terapie Craniosacrală", "Altceva"];
-
 function Contact() {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", subject: subjects[0]!, message: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
   const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(
-    `${form.subject} · ${form.name || "mesaj de pe site"}`,
+    `${form.subject || "Mesaj de pe site"} · ${form.name || "vizitator"}`,
   )}&body=${encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`)}`;
 
   return (
@@ -95,21 +93,11 @@ function Contact() {
               value={form.email}
               onChange={(v) => setForm((f) => ({ ...f, email: v }))}
             />
-            <div>
-              <span className="label-xs">Subiect</span>
-              <div className="mt-3 flex flex-wrap gap-6">
-                {subjects.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setForm((f) => ({ ...f, subject: s }))}
-                    className={`quiet-link text-sm ${form.subject === s ? "text-foreground" : "text-muted-foreground"}`}
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <Field
+              label="Subiect"
+              value={form.subject}
+              onChange={(v) => setForm((f) => ({ ...f, subject: v }))}
+            />
             <div>
               <label className="label-xs" htmlFor="mesaj">
                 Mesaj

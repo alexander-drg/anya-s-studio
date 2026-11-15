@@ -1,7 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { artworks, watercolors, graphics, isFeatured, isPublished, sortArtworks } from "./site";
+import { artworks, watercolors, graphics, isFeatured, isPublished, sortArtworks, seriesInfo, fascinationsSeriesInfo } from "./site";
 
 describe("artwork visibility", () => {
+  it("keeps the approved acrylic titles in display order and all three languages", () => {
+    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.title)).toEqual([
+      { ro: "Solitudine", en: "Solitude", it: "Isolamento" },
+      { ro: "Angoasă", en: "Anguish", it: "Angoscia" },
+      { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" },
+    ]);
+  });
+
+  it("specifies the acrylic diameter as 50 cm in each language", () => {
+    expect(seriesInfo.size).toEqual({ ro: "Diametru 50 cm", en: "Diameter 50 cm", it: "Diametro 50 cm" });
+  });
+
+  it("keeps Simbol at 100 by 120 cm", () => {
+    expect(fascinationsSeriesInfo.size).toEqual({ ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" });
+  });
   it("publishes only the three selected acrylics", () => {
     const visible = sortArtworks(artworks.filter(isPublished)).map((a) => a.id);
     expect(visible).toEqual(["fa-19", "fa-02", "fa-22"]);

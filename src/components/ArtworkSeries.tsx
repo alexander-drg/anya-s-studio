@@ -65,6 +65,7 @@ export function ArtworkSeriesPage({
                   {a.title ? t(a.title) : t(untitledLabel)}
                 </p>
                 <p className="label-xs mt-1">{t(series.technique)}</p>
+                {series.size && <p className="label-xs mt-1">{t(series.size)}</p>}
               </button>
             </Reveal>
           ))}

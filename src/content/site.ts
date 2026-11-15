@@ -376,7 +376,7 @@ export const seriesInfo = {
     en: "Acrylic, Fluid Art technique",
     it: "Acrilico, tecnica Fluid Art",
   } as Copy,
-  size: { ro: "50 cm", en: "50 cm", it: "50 cm" } as Copy,
+  size: { ro: "Diametru 50 cm", en: "Diameter 50 cm", it: "Diametro 50 cm" } as Copy,
   place: { ro: "Trieste, Italia · 2024", en: "Trieste, Italy · 2024", it: "Trieste, Italia · 2024" } as Copy,
   intro: {
     ro: "„Mi-a fost străin, dar în acel moment l-am lăsat liber să curgă împreună cu clipa, răscolind dorurile.”",
@@ -393,7 +393,7 @@ export const untitledLabel: Copy = {
 
 export const artworks: Artwork[] = [
   { id: "fa-01", src: fluid01, title: null, published: false, featured: false },
-  { id: "fa-02", src: acrilicSelectat01, originalSrc: fluid02, title: null, published: true, featured: true },
+  { id: "fa-02", src: acrilicSelectat01, originalSrc: fluid02, title: { ro: "Angoasă", en: "Anguish", it: "Angoscia" }, published: true, featured: true },
   { id: "fa-03", src: fluid03, title: null, published: false, featured: false },
   { id: "fa-04", src: fluid04, title: null, published: false, featured: false },
   { id: "fa-05", src: fluid05, title: null, published: false, featured: false },
@@ -410,10 +410,10 @@ export const artworks: Artwork[] = [
   { id: "fa-16", src: fluid16, title: null, published: false, featured: false },
   { id: "fa-17", src: fluid17, title: null, published: false, featured: false },
   { id: "fa-18", src: fluid18, title: null, published: false, featured: false },
-  { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: null, published: true, featured: true },
+  { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: { ro: "Solitudine", en: "Solitude", it: "Isolamento" }, published: true, featured: true },
   { id: "fa-20", src: fluid20, title: null, published: false, featured: false },
   { id: "fa-21", src: fluid21, title: null, published: false, featured: false },
-  { id: "fa-22", src: acrilicSelectat03, originalSrc: fluid22, title: null, published: true, featured: true },
+  { id: "fa-22", src: acrilicSelectat03, originalSrc: fluid22, title: { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" }, published: true, featured: true },
   { id: "fa-23", src: fluid23, title: null, published: false, featured: false },
   { id: "fa-24", src: fluid24, title: null, published: false, featured: false },
   { id: "fa-25", src: fluid25, title: null, published: false, featured: false },
