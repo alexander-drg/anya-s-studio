@@ -26,6 +26,9 @@ export function ArtworkSeriesPage({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  /** Dimensiunile lucrării prevalează asupra celor ale seriei. */
+  const sizeOf = (a: Artwork) => a.size ?? series.size;
+
   return (
     <div className="page-shell pb-20">
       <section className="grid gap-6 py-10 md:grid-cols-12 md:py-14">
@@ -50,25 +53,29 @@ export function ArtworkSeriesPage({
           <p className="label-xs">{t(series.technique)}</p>
         </Reveal>
         <div className="mt-7 grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-          {works.map((a, i) => (
-            <Reveal key={a.id} delay={(i % 3) * 70}>
-              <button type="button" onClick={() => setOpen(a)} className="group block w-full text-left">
-                <div className="img-zoom aspect-square overflow-hidden">
-                  <img
-                    src={a.src}
-                    alt={t(series.technique)}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <p className="mt-3 font-serif text-lg font-light">
-                  {a.title ? t(a.title) : t(untitledLabel)}
-                </p>
-                <p className="label-xs mt-1">{t(series.technique)}</p>
-                {series.size && <p className="label-xs mt-1">{t(series.size)}</p>}
-              </button>
-            </Reveal>
-          ))}
+          {works.map((a, i) => {
+            const size = sizeOf(a);
+            return (
+              <Reveal key={a.id} delay={(i % 3) * 70}>
+                <button type="button" onClick={() => setOpen(a)} className="group block w-full text-left">
+                  <div className="img-zoom aspect-square overflow-hidden">
+                    <img
+                      src={a.src}
+                      alt={t(series.technique)}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <p className="mt-3 font-serif text-lg font-light">
+                    {a.title ? t(a.title) : t(untitledLabel)}
+                  </p>
+                  <p className="label-xs mt-1">{t(series.technique)}</p>
+                  {size && <p className="label-xs mt-1">{t(size)}</p>}
+                  {a.year && <p className="label-xs mt-1">{a.year}</p>}
+                </button>
+              </Reveal>
+            );
+          })}
           {works.length === 0 &&
             Array.from({ length: emptySlots }, (_, i) => (
               <div key={i} className="aspect-square border border-dashed border-border" aria-hidden="true" />
@@ -105,7 +112,8 @@ export function ArtworkSeriesPage({
                 {open.title ? t(open.title) : t(untitledLabel)}
               </p>
               <p className="label-xs mt-3">{t(series.techniqueLong)}</p>
-              {series.size && <p className="label-xs">{t(series.size)}</p>}
+              {sizeOf(open) && <p className="label-xs">{t(sizeOf(open)!)}</p>}
+              {open.year && <p className="label-xs">{open.year}</p>}
               {series.place && <p className="label-xs">{t(series.place)}</p>}
             </figcaption>
           </figure>

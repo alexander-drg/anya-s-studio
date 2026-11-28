@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import brandusa from "@/assets/brandusa.webp";
-import fractalWorkshop from "@/assets/desenfractal_17.webp";
 import { Reveal } from "@/components/Reveal";
 import { artistPath, externalWork, uapMembership, whyIPaint } from "@/content/site";
 import { useT, type Copy } from "@/lib/i18n";
@@ -50,7 +49,6 @@ function TextSection({ heading, paragraphs }: { heading: Copy; paragraphs: Copy[
 
 function Despre() {
   const t = useT();
-  const fractal = externalWork[1];
 
   return (
     <div className="page-shell pb-16">
@@ -70,33 +68,39 @@ function Despre() {
       <TextSection heading={artistPath.heading} paragraphs={artistPath.paragraphs} />
       <TextSection heading={whyIPaint.heading} paragraphs={whyIPaint.paragraphs} />
 
-      <section className="grid items-end gap-8 border-t border-border pt-10 md:grid-cols-12 md:pt-12">
-        <Reveal className="md:col-span-6">
-          <ul className="space-y-4">
-            {externalWork.map((w) => (
-              <li key={w.href}>
-                <a
-                  href={w.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="quiet-link font-serif text-lg font-light md:text-xl"
-                >
-                  {t(w.label)} →
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={100} className="md:col-span-4 md:col-start-9">
-          <a href={fractal.href} target="_blank" rel="noopener noreferrer" aria-label={t(fractal.label)}>
-            <img
-              src={fractalWorkshop}
-              alt="Atelier de Desen Fractal, participanți desenând"
-              className="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-            />
-          </a>
-        </Reveal>
+      <section className="border-t border-border pt-10 md:pt-12">
+        <p className="label-xs mb-7 text-muted-foreground">
+          {t({
+            ro: "Alte direcții ale activității mele",
+            en: "Other directions of my work",
+            it: "Altre direzioni della mia attività",
+          })}
+        </p>
+        <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+          {externalWork.map((w, i) => (
+            <Reveal key={w.href} delay={i * 80} className="max-w-md">
+              <a
+                href={w.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t(w.label)}
+                className={`img-zoom block overflow-hidden w-full ${w.imgMaxW}`}
+                style={{ aspectRatio: w.ratio }}
+              >
+                <img src={w.img} alt={t(w.alt)} loading="lazy" className="h-full w-full object-cover" />
+              </a>
+              <p className="mt-5 font-serif text-lg leading-relaxed font-light">{t(w.text)}</p>
+              <a
+                href={w.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label-xs quiet-link mt-4 inline-block"
+              >
+                {t(w.label)} →
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </section>
     </div>
   );

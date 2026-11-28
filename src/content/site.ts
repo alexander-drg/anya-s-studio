@@ -44,6 +44,9 @@ import fascinatieSimbol from "@/assets/fascinatie_simbol.jpeg";
 import grafica01 from "@/assets/grafica_01.jpeg";
 import grafica02 from "@/assets/grafica_02.jpeg";
 import grafica03 from "@/assets/grafica_03.jpeg";
+import expozitieFemailart from "@/assets/expozitie_femailart.jpeg";
+import craniosacralReferinta from "@/assets/craniosacral_referinta.jpeg";
+import desenFractalReferinta from "@/assets/desen_fractal_referinta.jpeg";
 import type { Copy } from "@/lib/i18n";
 
 /**
@@ -366,6 +369,10 @@ export type Artwork = {
   featured: boolean;
   /** Fotografia originală (de ex. cu ramă), păstrată pentru referință. */
   originalSrc?: string;
+  /** Dimensiunile lucrării, dacă au fost furnizate de clientă. */
+  size?: Copy;
+  /** Anul lucrării, dacă a fost confirmat. */
+  year?: string;
 };
 
 export const seriesInfo = {
@@ -426,7 +433,7 @@ export const artworks: Artwork[] = [
 
 /**
  * Acuarele · lucrări aflate astăzi în colecții private (ale unor clienți ai artistei).
- * Titlurile și detaliile (dimensiuni, ani) NU sunt furnizate; NU se inventează.
+ * Titlurile și dimensiunile sunt cele furnizate de clientă.
  */
 export type SeriesInfo = {
   title: Copy;
@@ -453,16 +460,44 @@ export const watercolorSeriesInfo: SeriesInfo = {
 };
 
 export const watercolors: Artwork[] = [
-  { id: "ac-01", src: acuarela01, originalSrc: panzaClient01, title: null, published: true, featured: false },
-  { id: "ac-02", src: acuarela02, originalSrc: panzaClient02, title: null, published: true, featured: false },
-  { id: "ac-03", src: acuarela03, originalSrc: panzaClient03, title: null, published: true, featured: false },
+  {
+    id: "ac-01",
+    src: acuarela01,
+    originalSrc: panzaClient01,
+    title: { ro: "Bunica", en: "Bunica", it: "Bunica" },
+    size: { ro: "21 × 29,7 cm", en: "21 × 29.7 cm", it: "21 × 29,7 cm" },
+    published: true,
+    featured: false,
+  },
+  {
+    id: "ac-02",
+    src: acuarela02,
+    originalSrc: panzaClient02,
+    title: { ro: "Iarna", en: "Iarna", it: "Iarna" },
+    size: { ro: "19 × 24 cm", en: "19 × 24 cm", it: "19 × 24 cm" },
+    published: true,
+    featured: false,
+  },
+  {
+    id: "ac-03",
+    src: acuarela03,
+    originalSrc: panzaClient03,
+    title: { ro: "Lămâi", en: "Lămâi", it: "Lămâi" },
+    size: { ro: "19 × 24 cm", en: "19 × 24 cm", it: "19 × 24 cm" },
+    published: true,
+    featured: false,
+  },
 ];
 
-/** Grafică · lucrări cu liner / fineliner. Titluri și detalii nefurnizate; NU se inventează. */
+/** Grafică · desen cu cerneală pe hârtie. Titlurile și dimensiunile sunt cele furnizate de clientă. */
 export const graphicSeriesInfo: SeriesInfo = {
   title: { ro: "Grafică", en: "Graphic works", it: "Grafica" },
-  technique: { ro: "Grafică · liner", en: "Graphic · fineliner", it: "Grafica · fineliner" },
-  techniqueLong: { ro: "Grafică, liner pe hârtie", en: "Graphic work, fineliner on paper", it: "Grafica, fineliner su carta" },
+  technique: { ro: "Cerneală", en: "Ink", it: "Inchiostro" },
+  techniqueLong: {
+    ro: "Desen cu cerneală pe hârtie",
+    en: "Ink drawing on paper",
+    it: "Disegno a inchiostro su carta",
+  },
   intro: {
     ro: "„O obsesie, poate. O rutină aproape obligatorie. O construcție din fire de linii, în care fiecare gest adaugă ceva, iar repetiția deschide drumuri neașteptate, infinite.”",
     en: "“An obsession, perhaps. An almost compulsory routine. A construction of threads of lines, in which every gesture adds something, and repetition opens unexpected, infinite paths.”",
@@ -494,9 +529,35 @@ export const fascinations: Artwork[] = [
 ];
 
 export const graphics: Artwork[] = [
-  { id: "gr-01", src: grafica01, originalSrc: panzaClient04, title: null, published: true, featured: false },
-  { id: "gr-02", src: grafica02, originalSrc: panzaClient05, title: null, published: true, featured: false },
-  { id: "gr-03", src: grafica03, originalSrc: panzaClient06, title: null, published: true, featured: false },
+  {
+    id: "gr-01",
+    src: grafica01,
+    originalSrc: panzaClient04,
+    title: { ro: "Zbor paralel", en: "Zbor paralel", it: "Zbor paralel" },
+    size: { ro: "21 × 29,7 cm", en: "21 × 29.7 cm", it: "21 × 29,7 cm" },
+    published: true,
+    featured: false,
+  },
+  {
+    id: "gr-02",
+    src: grafica02,
+    originalSrc: panzaClient05,
+    // EN: titlul oficial în engleză nu a fost furnizat; se păstrează titlul italian.
+    title: { ro: "Chipurile dragostei", en: "Le sfaccettature dell'amore", it: "Le sfaccettature dell'amore" },
+    size: { ro: "50 × 50 cm", en: "50 × 50 cm", it: "50 × 50 cm" },
+    year: "2026",
+    published: true,
+    featured: false,
+  },
+  {
+    id: "gr-03",
+    src: grafica03,
+    originalSrc: panzaClient06,
+    title: { ro: "Roșu grăbit", en: "Roșu grăbit", it: "Roșu grăbit" },
+    size: { ro: "29,7 × 42 cm", en: "29.7 × 42 cm", it: "29,7 × 42 cm" },
+    published: true,
+    featured: false,
+  },
 ];
 
 /** Colecții / Donații · conținut de la clientă (încă nefurnizat). */
@@ -534,7 +595,7 @@ export const exhibitionCategories: ExhibitionCategory[] = [
     { id: "ex-2026-golfo", title: { ro: "„I magici colori del nostro golfo”", en: "“I magici colori del nostro golfo”", it: "«I magici colori del nostro golfo»" }, year: "2026", location: { ro: "Sala Veruda Palazzo Costanzi, Trieste, Italia", en: "Sala Veruda Palazzo Costanzi, Trieste, Italy", it: "Sala Veruda Palazzo Costanzi, Trieste, Italia" }, link: "https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/", published: true },
   ] },
   { slug: "internationale", title: { ro: "Expoziții internaționale", en: "International exhibitions", it: "Mostre internazionali" }, entries: [
-    { id: "ex-2026-femailart", title: { ro: "„Fe-Mail-Art”", en: "“Fe-Mail-Art”", it: "«Fe-Mail-Art»" }, year: "2026", location: { ro: "Muzeul de Artă, Constanța, România", en: "Muzeul de Artă (Art Museum), Constanța, Romania", it: "Muzeul de Artă (Museo d'Arte), Costanza, Romania" }, published: true },
+    { id: "ex-2026-femailart", title: { ro: "„Fe-Mail-Art”", en: "“Fe-Mail-Art”", it: "«Fe-Mail-Art»" }, year: "2026", location: { ro: "Muzeul de Artă, Constanța, România", en: "Muzeul de Artă (Art Museum), Constanța, Romania", it: "Muzeul de Artă (Museo d'Arte), Costanza, Romania" }, photo: expozitieFemailart, published: true },
   ] },
 ];
 
@@ -613,8 +674,23 @@ export const whyIPaint: { heading: Copy; paragraphs: Copy[] } = {
   ],
 };
 
-/** Trimiteri externe de la finalul paginii Povestea mea. */
-export const externalWork: [{ label: Copy; href: string }, { label: Copy; href: string }] = [
+/**
+ * Trimiteri externe de la finalul paginii Povestea mea.
+ * Rămân secundare: alte direcții ale activității, nu secțiuni interne ale site-ului.
+ */
+export type ExternalWork = {
+  label: Copy;
+  href: string;
+  /** Text scurt furnizat de clientă. */
+  text: Copy;
+  img: string;
+  alt: Copy;
+  /** Cadru fotografic (_crop_ ușor, din compoziția furnizată). */
+  ratio: string;
+  /** Lățimea maximă a imaginii: rămâne secundară, nu domină pagina. */
+  imgMaxW: string;
+};
+export const externalWork: [ExternalWork, ExternalWork] = [
   {
     label: {
       ro: "Descoperă activitatea mea în terapia Craniosacrală",
@@ -622,6 +698,19 @@ export const externalWork: [{ label: Copy; href: string }, { label: Copy; href: 
       it: "Scopri la mia attività nella terapia Craniosacrale",
     },
     href: "https://www.iahp.com/brindusa-nicolescu",
+    text: {
+      ro: "„Îmbin sensibilitatea artistică cu o abordare blândă și intuitivă a corpului, creând spații de prezență, ascultare și reconectare cu sine.”",
+      en: "“I combine artistic sensibility with a gentle, intuitive approach to the body, creating spaces of presence, listening and reconnection with oneself.”",
+      it: "«Unisco alla sensibilità artistica un approccio dolce e intuitivo al corpo, creando spazi di presenza, ascolto e riconnessione con sé stessi.»",
+    },
+    img: craniosacralReferinta,
+    alt: {
+      ro: "Sesiune de terapie craniosacrală",
+      en: "Craniosacral therapy session",
+      it: "Sessione di terapia craniosacrale",
+    },
+    ratio: "4 / 5",
+    imgMaxW: "max-w-[19rem]",
   },
   {
     label: {
@@ -630,6 +719,19 @@ export const externalWork: [{ label: Copy; href: string }, { label: Copy; href: 
       it: "Esplora i laboratori di Disegno Frattale",
     },
     href: "https://www.desenfractal.ro",
+    text: {
+      ro: "„Ghidez prin desen fractal un proces creativ de autocunoaștere, în care culoarea, linia și forma devin instrumente de exprimare și transformare personală.”",
+      en: "“Through fractal drawing I guide a creative process of self-discovery, in which colour, line and shape become instruments of expression and personal transformation.”",
+      it: "«Attraverso il disegno frattale guido un processo creativo di conoscenza di sé, in cui colore, linea e forma diventano strumenti di espressione e di trasformazione personale.»",
+    },
+    img: desenFractalReferinta,
+    alt: {
+      ro: "Desen fractal pe hârtie",
+      en: "Fractal drawing on paper",
+      it: "Disegno frattale su carta",
+    },
+    ratio: "4 / 3",
+    imgMaxW: "max-w-md",
   },
 ];
 

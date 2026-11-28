@@ -7,7 +7,7 @@ export const Route = createFileRoute("/picturi/grafica")({
   head: () => ({
     meta: [
       { title: "Grafică · Brîndușa Nicolescu" },
-      { name: "description", content: "Lucrări de grafică realizate cu liner." },
+      { name: "description", content: "Lucrări de grafică: desen cu cerneală pe hârtie." },
       { property: "og:title", content: "Grafică · Brîndușa Nicolescu" },
       { property: "og:description", content: "Lucrări de grafică realizate cu liner." },
       { property: "og:type", content: "website" },

@@ -37,8 +37,7 @@ describe("artwork visibility", () => {
   });
 });
 
-import { nav, exhibitionCategories, offeredWorks } from "./site";
-describe("final structure", () => {
+import { nav, exhibitionCategories, offeredWorks } from "./site";describe("final structure", () => {
   it("Picturi has exactly Acrilice, Acuarelă, Grafică, Fascinații", () => {
     const kids = nav.find((n) => n.to === "/picturi")!.children!.map((c) => c.label.ro);
     expect(kids).toEqual(["Acrilice", "Acuarelă", "Grafică", "Fascinații"]);
@@ -54,5 +53,54 @@ describe("final structure", () => {
     const all = exhibitionCategories.flatMap((c) => c.entries);
     expect(all.find((e) => e.id === "ex-2025-espressioni")!.link).toBeUndefined();
     expect(all.find((e) => e.id === "ex-2026-femailart")!.link).toBeUndefined();
+  });
+});
+
+import { graphicSeriesInfo, externalWork } from "./site";
+describe("client-supplied artwork metadata", () => {
+  it("titles the watercolours Bunica, Iarna, Lămâi with their exact sizes", () => {
+    expect(watercolors.map((w) => [w.title?.ro, w.size?.ro])).toEqual([
+      ["Bunica", "21 × 29,7 cm"],
+      ["Iarna", "19 × 24 cm"],
+      ["Lămâi", "19 × 24 cm"],
+    ]);
+  });
+
+  it("titles the graphic works and gives each its own size", () => {
+    expect(graphics.map((w) => [w.title?.ro, w.size?.ro, w.year ?? null])).toEqual([
+      ["Zbor paralel", "21 × 29,7 cm", null],
+      ["Chipurile dragostei", "50 × 50 cm", "2026"],
+      ["Roșu grăbit", "29,7 × 42 cm", null],
+    ]);
+  });
+
+  it("keeps the Italian title for the square work in EN and IT, without inventing an English one", () => {
+    const t = graphics.find((w) => w.id === "gr-02")!.title!;
+    expect(t).toEqual({ ro: "Chipurile dragostei", en: "Le sfaccettature dell'amore", it: "Le sfaccettature dell'amore" });
+  });
+
+  it("describes the graphic technique as ink drawing on paper", () => {
+    expect(graphicSeriesInfo.techniqueLong).toEqual({
+      ro: "Desen cu cerneală pe hârtie",
+      en: "Ink drawing on paper",
+      it: "Disegno a inchiostro su carta",
+    });
+  });
+
+  it("shows the supplied photo on the Fe-Mail-Art entry only", () => {
+    const all = exhibitionCategories.flatMap((c) => c.entries);
+    expect(all.find((e) => e.id === "ex-2026-femailart")!.photo).toBeTruthy();
+    expect(all.filter((e) => e.photo).map((e) => e.id)).toEqual(["ex-2026-femailart"]);
+  });
+
+  it("uses the exact client paragraphs for the two secondary external references", () => {
+    expect(externalWork.map((w) => w.text.ro)).toEqual([
+      "„Îmbin sensibilitatea artistică cu o abordare blândă și intuitivă a corpului, creând spații de prezență, ascultare și reconectare cu sine.”",
+      "„Ghidez prin desen fractal un proces creativ de autocunoaștere, în care culoarea, linia și forma devin instrumente de exprimare și transformare personală.”",
+    ]);
+    expect(externalWork.map((w) => w.href)).toEqual([
+      "https://www.iahp.com/brindusa-nicolescu",
+      "https://www.desenfractal.ro",
+    ]);
   });
 });

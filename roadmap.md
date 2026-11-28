@@ -7,3 +7,4 @@
 - [x] Verify desktop and mobile pages, gallery lightbox, links, and runtime health
 - [x] Remove generated hero art; apply follow-up corrections (Povestea mea text, descriptor, menu, philosophy trim)
 - [x] Apply artist’s acrylic titles and diameter, show Simbol dimensions, remove Contact subject categories; verify pages
+- [x] Apply focused update: drop duplicated homepage story block, watercolour and graphic titles/sizes, Fe-Mail-Art photo, two secondary external references with client texts and edited images; keep current hero photo

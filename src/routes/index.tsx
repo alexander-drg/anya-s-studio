@@ -1,22 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 
-import brandusa from "@/assets/brandusa.webp";
 import desen11 from "@/assets/desen_fractal_11.webp";
 import heroImage from "@/assets/workshop-hero.jpeg";
 import { ContinuousLine } from "@/components/ContinuousLine";
 import { Reveal } from "@/components/Reveal";
 import {
-  approachLine,
   artistStatement,
   artworks,
   isFeatured,
   sortArtworks,
   conceptLine,
-  descriptorParts,
   exhibitionsLabel,
-  myStory,
-  professionalDescriptor,
   seriesInfo,
   testimonials,
   untitledLabel,
@@ -84,26 +79,13 @@ function Home() {
         </div>
       </section>
 
-      <section id="introducere" className="page-shell section-space">
-        <div className="grid items-start gap-8 md:grid-cols-12">
-          <Reveal className="md:col-span-3">
-            <img src={brandusa} alt="Portret Brîndușa Nicolescu" loading="lazy" className="aspect-[4/5] w-full object-cover" />
-          </Reveal>
-          <Reveal delay={100} className="md:col-span-6 md:col-start-5 md:pt-4">
-            <h1 className="font-serif text-3xl font-light md:text-4xl">Brîndușa</h1>
-            <ul className="mt-3 space-y-1 text-sm text-muted-foreground" aria-label={t(professionalDescriptor)}>
-              {descriptorParts.map((p) => <li key={p.ro}>{t(p)}</li>)}
-            </ul>
-            <p className="mt-4 max-w-xl font-serif text-lg leading-relaxed font-light md:text-xl">
-              {t(myStory.opening)}
-            </p>
-            <p className="mt-4 max-w-lg text-muted-foreground">{t(approachLine)}</p>
-            <Link to="/despre" className="label-xs quiet-link mt-6 inline-block">Povestea mea →</Link>
-          </Reveal>
-          <Reveal delay={160} className="border-t border-border pt-5 md:col-span-2 md:col-start-11 md:mt-4">
-            <ConceptLine />
-          </Reveal>
-        </div>
+      <section id="introducere" className="page-shell section-space-compact">
+        <Reveal className="max-w-xl border-t border-border pt-6">
+          <ConceptLine />
+          <Link to="/despre" className="label-xs quiet-link mt-5 inline-block">
+            {t({ ro: "Povestea mea", en: "My story", it: "La mia storia" })} →
+          </Link>
+        </Reveal>
       </section>
 
 
