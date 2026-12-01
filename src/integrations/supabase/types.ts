@@ -26,6 +26,7 @@ export type Database = {
           question: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_at?: string | null
@@ -62,6 +63,7 @@ export type Database = {
           post_slug: string | null
           question: string | null
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           answered_at?: string | null
