@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 
-import desen11 from "@/assets/desen_fractal_11.webp";
 import heroImage from "@/assets/workshop-hero.jpeg";
 import { ContinuousLine } from "@/components/ContinuousLine";
 import { Reveal } from "@/components/Reveal";
@@ -13,9 +12,7 @@ import {
   conceptLine,
   exhibitionsLabel,
   seriesInfo,
-  testimonials,
   untitledLabel,
-  values,
 } from "@/content/site";
 import { useT } from "@/lib/i18n";
 
@@ -43,11 +40,11 @@ export const Route = createFileRoute("/")({
 function ConceptLine() {
   const t = useT();
   return (
-    <p className="font-serif text-2xl leading-snug font-light md:text-3xl">
+    <p className="concept-statement text-2xl leading-snug md:text-3xl">
       {t(conceptLine.before)}
-      <span className="tracking-[0.18em]">{t(conceptLine.a)}</span>
+      <span>{t(conceptLine.a)}</span>
       {t(conceptLine.middle)}
-      <span className="tracking-[0.18em]">{t(conceptLine.b)}</span>
+      <span>{t(conceptLine.b)}</span>
       {t(conceptLine.after)}
     </p>
   );
@@ -104,53 +101,15 @@ function Home() {
                 <img src={artwork.src} alt="Lucrare Fluid Art, Trieste 2024" loading="lazy" className="h-full w-full object-contain" />
               </Link>
               <p className="label-xs mt-2">{artwork.title ? t(artwork.title) : t(untitledLabel)}</p>
+              {artwork.year && <p className="label-xs mt-1">{artwork.year}</p>}
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="page-shell section-space-compact">
-        <div className="grid gap-10 md:grid-cols-12">
-          <Reveal className="md:col-span-4">
-            <p className="label-xs mb-4">Patru repere</p>
-            <h2 className="font-serif text-3xl leading-tight font-light md:text-4xl">„A învăța să fii cu adevărat prezent.”</h2>
-          </Reveal>
-          <div className="md:col-span-7 md:col-start-6">
-            {values.map((value, index) => (
-              <Reveal key={t(value.title)} delay={index * 45}>
-                <div className="grid gap-2 border-t border-border py-4 sm:grid-cols-5">
-                  <h3 className="font-serif text-xl font-light sm:col-span-2">{t(value.title)}</h3>
-                  <p className="text-sm text-muted-foreground sm:col-span-3">{t(value.line)}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-shell section-space-compact">
-        <div className="grid gap-10 border-t border-border pt-6 md:grid-cols-12">
-          <Reveal className="md:col-span-3"><h2 className="font-serif text-3xl font-light">Mărturii</h2></Reveal>
-          <Reveal delay={80} className="md:col-span-5 md:col-start-5">
-            <blockquote>
-              <p className="font-serif text-xl leading-snug font-light italic md:text-2xl">
-                {testimonials[0]?.quote ? t(testimonials[0].quote) : "[Mărturie de completat · text real furnizat de client]"}
-              </p>
-              {testimonials[0] && <footer className="label-xs mt-4">{t(testimonials[0].attribution)}</footer>}
-            </blockquote>
-          </Reveal>
-          <Reveal delay={130} className="md:col-span-2 md:col-start-11">
-            <p className="text-sm text-muted-foreground">Alte mărturii vor fi adăugate pe măsură ce textele reale sunt furnizate.</p>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="page-shell section-space">
         <div className="grid gap-6 md:grid-cols-12">
-          <Reveal className="md:col-span-6">
-            <div className="img-zoom aspect-[4/3]"><img src={desen11} alt="Desen în lucru" loading="lazy" className="h-full w-full object-cover" /></div>
-          </Reveal>
-          <Reveal delay={80} className="border-t border-border pt-4 md:col-span-4 md:col-start-8 md:pt-4">
+          <Reveal delay={80} className="border-t border-border pt-4 md:col-span-12">
             <h2 className="font-serif text-3xl font-light">{t(exhibitionsLabel)}</h2>
             <Link to="/expozitii" className="label-xs quiet-link mt-5 inline-block">{t(exhibitionsLabel)} →</Link>
           </Reveal>

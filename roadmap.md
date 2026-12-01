@@ -8,3 +8,5 @@
 - [x] Remove generated hero art; apply follow-up corrections (Povestea mea text, descriptor, menu, philosophy trim)
 - [x] Apply artist’s acrylic titles and diameter, show Simbol dimensions, remove Contact subject categories; verify pages
 - [x] Apply focused update: drop duplicated homepage story block, watercolour and graphic titles/sizes, Fe-Mail-Art photo, two secondary external references with client texts and edited images; keep current hero photo
+
+- [x] Add approved artwork years; remove homepage values/testimonials and drawing image; soften conceptual statement; verify RO/EN/IT.

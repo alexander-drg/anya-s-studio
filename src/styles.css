@@ -160,6 +160,14 @@
   color: var(--color-muted-foreground);
 }
 
+/* Only the recurring conceptual statement uses the softer italic face. */
+@utility concept-statement {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
 @utility hand {
   font-family: var(--font-hand);
   color: var(--color-sage);

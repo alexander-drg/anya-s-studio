@@ -1,5 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { artworks, watercolors, graphics, isFeatured, isPublished, sortArtworks, seriesInfo, fascinationsSeriesInfo } from "./site";
+import { artworks, watercolors, graphics, fascinations, isFeatured, isPublished, sortArtworks, seriesInfo, fascinationsSeriesInfo } from "./site";
+
+describe("client-approved artwork years", () => {
+  it("dates every public acrylic to 2024 in display order", () => {
+    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024", "2024", "2024"]);
+  });
+
+  it("dates watercolours to 2002, 2020, 2020 in their current order", () => {
+    expect(watercolors.filter(isPublished).map((a) => a.year)).toEqual(["2002", "2020", "2020"]);
+  });
+
+  it("dates graphic works to 2021, 2026, 2021 in their current order", () => {
+    expect(graphics.filter(isPublished).map((a) => a.year)).toEqual(["2021", "2026", "2021"]);
+  });
+
+  it("dates the displayed Fascinații work to 2026", () => {
+    expect(fascinations.filter(isPublished).map((a) => a.year)).toEqual(["2026"]);
+  });
+});
 
 describe("artwork visibility", () => {
   it("keeps the approved acrylic titles in display order and all three languages", () => {
@@ -68,9 +86,9 @@ describe("client-supplied artwork metadata", () => {
 
   it("titles the graphic works and gives each its own size", () => {
     expect(graphics.map((w) => [w.title?.ro, w.size?.ro, w.year ?? null])).toEqual([
-      ["Zbor paralel", "21 × 29,7 cm", null],
+      ["Zbor paralel", "21 × 29,7 cm", "2021"],
       ["Chipurile dragostei", "50 × 50 cm", "2026"],
-      ["Roșu grăbit", "29,7 × 42 cm", null],
+      ["Roșu grăbit", "29,7 × 42 cm", "2021"],
     ]);
   });
 
