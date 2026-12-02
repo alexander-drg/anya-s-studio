@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 
-import heroImage from "@/assets/workshop-hero.jpeg";
+import heroImage from "@/assets/atelier_intro.jpeg";
 import { ContinuousLine } from "@/components/ContinuousLine";
 import { Reveal } from "@/components/Reveal";
 import {
@@ -61,7 +61,7 @@ function Home() {
         <img
           src={heroImage}
           alt="Atelierul artistei"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[34%_50%] md:object-center"
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: "var(--hero-overlay)" }} />
         <div className="relative z-10 mx-auto flex w-full max-w-[110rem] flex-col justify-end px-6 pb-14 text-hero-foreground md:px-12 md:pb-16">

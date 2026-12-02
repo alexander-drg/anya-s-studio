@@ -10,3 +10,4 @@
 - [x] Apply focused update: drop duplicated homepage story block, watercolour and graphic titles/sizes, Fe-Mail-Art photo, two secondary external references with client texts and edited images; keep current hero photo
 
 - [x] Add approved artwork years; remove homepage values/testimonials and drawing image; soften conceptual statement; verify RO/EN/IT.
+- [x] Use the client's supplied atelier photo as the homepage intro photo; keep the quote readable on phones

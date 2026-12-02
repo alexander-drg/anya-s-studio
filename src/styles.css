@@ -96,6 +96,14 @@
   --hero-shadow: 0 1px 18px oklch(0.08 0.01 60 / 0.55);
 }
 
+/* On phones the studio photo crops to a narrow, busy strip; keep the quote readable. */
+@media (max-width: 767px) {
+  :root,
+  .dark {
+    --hero-overlay: linear-gradient(to bottom, oklch(0.08 0.01 60 / 0.38), oklch(0.08 0.01 60 / 0.45) 30%, oklch(0.08 0.01 60 / 0.78) 62%, oklch(0.08 0.01 60 / 0.86));
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
