@@ -111,6 +111,10 @@ describe("client-supplied artwork metadata", () => {
     expect(all.filter((e) => e.photo).map((e) => e.id)).toEqual(["ex-2026-femailart"]);
   });
 
+  it("uses the corrected craniosacral photo, the one without the black chair", () => {
+    expect(externalWork[0].img).toContain("craniosacral_referinta_corectata");
+  });
+
   it("uses the exact client paragraphs for the two secondary external references", () => {
     expect(externalWork.map((w) => w.text.ro)).toEqual([
       "„Îmbin sensibilitatea artistică cu o abordare blândă și intuitivă a corpului, creând spații de prezență, ascultare și reconectare cu sine.”",

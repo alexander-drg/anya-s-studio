@@ -11,3 +11,4 @@
 
 - [x] Add approved artwork years; remove homepage values/testimonials and drawing image; soften conceptual statement; verify RO/EN/IT.
 - [x] Use the client's supplied atelier photo as the homepage intro photo; keep the quote readable on phones
+- [x] Replace the Craniosacral external reference photo with the client's corrected image (no black chair, face discreet); verify Povestea mea

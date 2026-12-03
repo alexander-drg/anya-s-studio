@@ -45,7 +45,7 @@ import grafica01 from "@/assets/grafica_01.jpeg";
 import grafica02 from "@/assets/grafica_02.jpeg";
 import grafica03 from "@/assets/grafica_03.jpeg";
 import expozitieFemailart from "@/assets/expozitie_femailart.jpeg";
-import craniosacralReferinta from "@/assets/craniosacral_referinta.jpeg";
+import craniosacralReferinta from "@/assets/craniosacral_referinta_corectata.jpeg";
 import desenFractalReferinta from "@/assets/desen_fractal_referinta.jpeg";
 import type { Copy } from "@/lib/i18n";
 
@@ -715,8 +715,9 @@ export const externalWork: [ExternalWork, ExternalWork] = [
       en: "Craniosacral therapy session",
       it: "Sessione di terapia craniosacrale",
     },
-    ratio: "4 / 5",
-    imgMaxW: "max-w-[19rem]",
+    // Compoziția furnizată de clientă, folosită fără decupaj.
+    ratio: "1147 / 928",
+    imgMaxW: "max-w-[26rem]",
   },
   {
     label: {
