@@ -67,14 +67,33 @@ import { nav, exhibitionCategories, offeredWorks } from "./site";describe("final
     expect(exhibitionCategories.map((c) => c.entries.length)).toEqual([1, 3, 1]);
     expect(offeredWorks.length).toBe(2);
   });
-  it("does not invent links for exhibitions without one", () => {
+  it("uses the supplied Bora.la article for Espressioni a Confronto", () => {
     const all = exhibitionCategories.flatMap((c) => c.entries);
-    expect(all.find((e) => e.id === "ex-2025-espressioni")!.link).toBeUndefined();
+    expect(all.find((e) => e.id === "ex-2025-espressioni")!.link).toBe(
+      "https://bora.la/2025/07/17/espressioni-a-confronto-quando-larte-fa-dialogare-il-mondo-a-trieste/",
+    );
+  });
+
+  it("does not invent a link for Fe-Mail-Art", () => {
+    const all = exhibitionCategories.flatMap((c) => c.entries);
     expect(all.find((e) => e.id === "ex-2026-femailart")!.link).toBeUndefined();
   });
 });
 
-import { graphicSeriesInfo, externalWork } from "./site";
+import { graphicSeriesInfo, externalWork, conceptLine } from "./site";
+
+describe("conceptual statement capitalization", () => {
+  it("uses natural initial capitals in Romanian, English and Italian", () => {
+    const statement = (lang: "ro" | "en" | "it") =>
+      [conceptLine.before, conceptLine.a, conceptLine.middle, conceptLine.b, conceptLine.after]
+        .map((part) => part[lang])
+        .join("");
+
+    expect(statement("ro")).toBe("Unde Arta întâlnește Prezența.");
+    expect(statement("en")).toBe("Where Art meets Presence.");
+    expect(statement("it")).toBe("Dove l'Arte incontra la Presenza.");
+  });
+});
 describe("client-supplied artwork metadata", () => {
   it("titles the watercolours Bunica, Iarna, Lămâi with their exact sizes", () => {
     expect(watercolors.map((w) => [w.title?.ro, w.size?.ro])).toEqual([

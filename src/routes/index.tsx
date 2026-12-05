@@ -19,13 +19,13 @@ import { useT } from "@/lib/i18n";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Brîndușa Nicolescu · Unde ARTA întâlnește PREZENȚA" },
+      { title: "Brîndușa Nicolescu · Unde Arta întâlnește Prezența" },
       {
         name: "description",
         content:
           "Cultivarea prezenței prin artă, percepție și experiență creativă. Pictură Fluid Art, Desen Fractal și întâlniri în liniște.",
       },
-      { property: "og:title", content: "Brîndușa Nicolescu · Unde ARTA întâlnește PREZENȚA" },
+      { property: "og:title", content: "Brîndușa Nicolescu · Unde Arta întâlnește Prezența" },
       {
         property: "og:description",
         content: "Cultivarea prezenței prin artă, percepție și experiență creativă.",

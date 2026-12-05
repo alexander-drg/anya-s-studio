@@ -268,12 +268,12 @@ export const myStory: {
   },
 };
 
-/** Linia conceptuală recurentă. ARTA / PREZENȚA primesc accent tipografic. */
+/** Linia conceptuală recurentă, cu majuscule naturale și accent tipografic discret. */
 export const conceptLine: { before: Copy; a: Copy; middle: Copy; b: Copy; after: Copy } = {
   before: { ro: "Unde ", en: "Where ", it: "Dove l'" },
-  a: { ro: "ARTA", en: "ART", it: "ARTE" },
+  a: { ro: "Arta", en: "Art", it: "Arte" },
   middle: { ro: " întâlnește ", en: " meets ", it: " incontra la " },
-  b: { ro: "PREZENȚA", en: "PRESENCE", it: "PRESENZA" },
+  b: { ro: "Prezența", en: "Presence", it: "Presenza" },
   after: { ro: ".", en: ".", it: "." },
 };
 
@@ -597,7 +597,7 @@ export const exhibitionCategories: ExhibitionCategory[] = [
   ] },
   { slug: "de-grup", title: { ro: "Expoziții de grup", en: "Group exhibitions", it: "Mostre collettive" }, entries: [
     { id: "ex-2025-oltre", title: { ro: "„Oltre il Silenzio”", en: "“Oltre il Silenzio”", it: "«Oltre il Silenzio»" }, year: "2025", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2025/10/26/oltre-il-silenzio-2025-evento-benefico-a-favore-del-centro-antiviolenza-goap-di-trieste/", published: true },
-    { id: "ex-2025-espressioni", title: { ro: "„Espressioni a Confronto”", en: "“Espressioni a Confronto”", it: "«Espressioni a Confronto»" }, year: "2025", location: { ro: "Magazin 26, Trieste, Italia", en: "Magazin 26, Trieste, Italy", it: "Magazin 26, Trieste, Italia" }, published: true },
+    { id: "ex-2025-espressioni", title: { ro: "„Espressioni a Confronto”", en: "“Espressioni a Confronto”", it: "«Espressioni a Confronto»" }, year: "2025", location: { ro: "Magazin 26, Trieste, Italia", en: "Magazin 26, Trieste, Italy", it: "Magazin 26, Trieste, Italia" }, link: "https://bora.la/2025/07/17/espressioni-a-confronto-quando-larte-fa-dialogare-il-mondo-a-trieste/", published: true },
     { id: "ex-2026-golfo", title: { ro: "„I magici colori del nostro golfo”", en: "“I magici colori del nostro golfo”", it: "«I magici colori del nostro golfo»" }, year: "2026", location: { ro: "Sala Veruda Palazzo Costanzi, Trieste, Italia", en: "Sala Veruda Palazzo Costanzi, Trieste, Italy", it: "Sala Veruda Palazzo Costanzi, Trieste, Italia" }, link: "https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/", published: true },
   ] },
   { slug: "internationale", title: { ro: "Expoziții internaționale", en: "International exhibitions", it: "Mostre internazionali" }, entries: [
