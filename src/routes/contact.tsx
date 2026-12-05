@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
+import brushes from "@/assets/contact_brushes.jpeg";
 import { ContinuousLine } from "@/components/ContinuousLine";
 import { Reveal } from "@/components/Reveal";
 import { contact } from "@/content/site";
@@ -36,7 +37,16 @@ function Contact() {
 
   return (
     <div className="page-shell pb-20">
-      <section className="grid gap-10 py-10 md:grid-cols-12 md:py-16">
+      <Reveal className="pt-8 md:pt-12">
+        <img
+          src={brushes}
+          alt="Pensule, creioane și unelte de pictură așezate pe masa atelierului"
+          className="mx-auto w-full max-w-4xl object-cover"
+          loading="eager"
+        />
+      </Reveal>
+
+      <section className="grid gap-10 py-14 md:grid-cols-12 md:py-20">
         <Reveal className="md:col-span-5">
           <h1 className="font-serif text-[2.6rem] leading-[1.05] font-light md:text-5xl">
             Contact
