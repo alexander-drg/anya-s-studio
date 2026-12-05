@@ -42,7 +42,7 @@ function Picturi() {
   const categories = nav.find((n) => n.to === "/picturi")?.children ?? [];
 
   return (
-    <div className="page-shell pb-20">
+    <div className="page-shell pt-24 pb-20 md:pt-28">
       <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {categories.map((c, i) => (
           <Reveal key={c.to} delay={i * 60}>
