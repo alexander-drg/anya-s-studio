@@ -37,16 +37,7 @@ function Contact() {
 
   return (
     <div className="page-shell pb-20">
-      <Reveal className="pt-8 md:pt-12">
-        <img
-          src={brushes}
-          alt="Pensule, creioane și unelte de pictură așezate pe masa atelierului"
-          className="mx-auto w-full max-w-4xl object-cover"
-          loading="eager"
-        />
-      </Reveal>
-
-      <section className="grid gap-10 py-14 md:grid-cols-12 md:py-20">
+      <section className="grid gap-10 pt-8 md:grid-cols-12 md:pt-12">
         <Reveal className="md:col-span-5">
           <h1 className="font-serif text-[2.6rem] leading-[1.05] font-light md:text-5xl">
             Contact
@@ -81,6 +72,12 @@ function Contact() {
           </div>
 
           <ContinuousLine className="mt-8 h-5 w-full text-[var(--color-terracotta)]" />
+          <img
+            src={brushes}
+            alt="Pensule, creioane și unelte de pictură așezate pe masa atelierului"
+            className="mt-8 w-full"
+            loading="eager"
+          />
         </Reveal>
 
         <Reveal delay={120} className="md:col-span-6 md:col-start-7">

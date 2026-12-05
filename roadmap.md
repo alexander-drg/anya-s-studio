@@ -14,3 +14,4 @@
 - [x] Replace the Craniosacral external reference photo with the client's corrected image (no black chair, face discreet); verify Povestea mea
 - [x] Add the Espressioni a Confronto article link, use natural statement capitalization, and verify the Picturi submenu has no repeated heading
 - [x] Use the client's brushes photo as the main image on Contact, with no text under it; keep details and form
+- [x] Integrate the brushes photo into the Contact split layout without a hero treatment or caption; preserve details and form
