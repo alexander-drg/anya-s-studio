@@ -43,15 +43,7 @@ function Picturi() {
 
   return (
     <div className="page-shell pb-20">
-      <section className="py-10 md:py-14">
-        <Reveal>
-          <h1 className="font-serif text-[2.6rem] leading-[1.05] font-light md:text-5xl">
-            {t({ ro: "Picturi", en: "Paintings", it: "Dipinti" })}
-          </h1>
-        </Reveal>
-      </section>
-
-      <div className="grid grid-cols-1 gap-x-5 gap-y-10 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {categories.map((c, i) => (
           <Reveal key={c.to} delay={i * 60}>
             <Link to={c.to} className="group block">
