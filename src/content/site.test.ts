@@ -3,7 +3,7 @@ import { artworks, watercolors, graphics, fascinations, isFeatured, isPublished,
 
 describe("client-approved artwork years", () => {
   it("dates every public acrylic to 2024 in display order", () => {
-    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024", "2024", "2024"]);
+    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024"]);
   });
 
   it("dates watercolours to 2002, 2020, 2020 in their current order", () => {
@@ -22,8 +22,6 @@ describe("client-approved artwork years", () => {
 describe("artwork visibility", () => {
   it("keeps the approved acrylic titles in display order and all three languages", () => {
     expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.title)).toEqual([
-      { ro: "Solitudine", en: "Solitude", it: "Isolamento" },
-      { ro: "Angoasă", en: "Anguish", it: "Angoscia" },
       { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" },
     ]);
   });
@@ -35,9 +33,9 @@ describe("artwork visibility", () => {
   it("keeps Simbol at 100 by 120 cm", () => {
     expect(fascinationsSeriesInfo.size).toEqual({ ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" });
   });
-  it("publishes only the three selected acrylics", () => {
+  it("removes Angoasă and Solitudine while replacement images await confirmation", () => {
     const visible = sortArtworks(artworks.filter(isPublished)).map((a) => a.id);
-    expect(visible).toEqual(["fa-19", "fa-02", "fa-22"]);
+    expect(visible).toEqual(["fa-22"]);
   });
 
   it("publishes three watercolours and three graphic works", () => {
@@ -124,10 +122,10 @@ describe("client-supplied artwork metadata", () => {
     });
   });
 
-  it("shows the supplied photo on the Fe-Mail-Art entry only", () => {
+  it("keeps each supplied exhibition photo on its intended entry", () => {
     const all = exhibitionCategories.flatMap((c) => c.entries);
     expect(all.find((e) => e.id === "ex-2026-femailart")!.photo).toBeTruthy();
-    expect(all.filter((e) => e.photo).map((e) => e.id)).toEqual(["ex-2026-femailart"]);
+    expect(all.filter((e) => e.photo).map((e) => e.id)).toEqual(["ex-2024-sedimenti", "ex-2025-oltre", "ex-2025-espressioni", "ex-2026-femailart"]);
   });
 
   it("uses the corrected craniosacral photo, the one without the black chair", () => {
@@ -143,5 +141,40 @@ describe("client-supplied artwork metadata", () => {
       "https://www.iahp.com/brindusa-nicolescu",
       "https://www.desenfractal.ro",
     ]);
+  });
+});
+
+describe("focused exhibition update", () => {
+  const entries = exhibitionCategories.flatMap((category) => category.entries);
+  it("preserves Solitudine dated 2024 in the 2026 Golfo exhibition, not in Acrylics", () => {
+    const work = artworks.find((a) => a.id === "fa-19");
+    const exhibition = entries.find((e) => e.id === "ex-2026-golfo");
+    expect(work?.year).toBe("2024");
+    expect(work?.published).toBe(false);
+    expect(exhibition?.year).toBe("2026");
+    expect(exhibition?.artworkIds).toEqual(["fa-19"]);
+    expect(exhibition?.link).toBe("https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/");
+  });
+  it("retains Angoasă and its image for future reuse", () => {
+    const work = artworks.find((a) => a.id === "fa-02");
+    expect(work?.published).toBe(false);
+    expect(work?.year).toBe("2024");
+    expect(work?.src).toBeTruthy();
+    expect(work?.title?.ro).toBe("Angoasă");
+  });
+  it("associates Serenitate only with Oltre, without invented artwork metadata", () => {
+    const image = entries.find((e) => e.id === "ex-2025-oltre")?.supportingImages?.[0];
+    expect(image?.title.ro).toBe("Serenitate");
+    expect(image).not.toHaveProperty("year");
+    expect(image).not.toHaveProperty("size");
+    expect(entries.filter((e) => e.supportingImages?.length).map((e) => e.id)).toEqual(["ex-2025-oltre"]);
+  });
+  it("keeps donated photos distinct and outside the craniosacral reference", () => {
+    expect(offeredWorks.every((e) => Boolean(e.photo))).toBe(true);
+    expect(offeredWorks[0]?.photo).not.toBe(offeredWorks[1]?.photo);
+    for (const work of offeredWorks) {
+      expect(externalWork[0].img).not.toBe(work.photo);
+      expect(externalWork[0].supportingImages?.map((image) => image.src)).not.toContain(work.photo);
+    }
   });
 });

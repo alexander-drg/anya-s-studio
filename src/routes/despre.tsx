@@ -89,6 +89,11 @@ function Despre() {
               >
                 <img src={w.img} alt={t(w.alt)} loading="lazy" className="h-full w-full object-cover" />
               </a>
+              {w.supportingImages?.map((image) => (
+                <a key={image.src} href={w.href} target="_blank" rel="noopener noreferrer" aria-label={t(w.label)} className={`mt-4 block w-full ${w.imgMaxW}`}>
+                  <img src={image.src} alt={t(image.alt)} loading="lazy" className="h-auto w-full object-contain" />
+                </a>
+              ))}
               <p className="mt-5 font-serif text-lg leading-relaxed font-light">{t(w.text)}</p>
               <a
                 href={w.href}

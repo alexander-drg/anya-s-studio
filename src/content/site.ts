@@ -47,6 +47,13 @@ import grafica03 from "@/assets/grafica_03.jpeg";
 import expozitieFemailart from "@/assets/expozitie_femailart.jpeg";
 import craniosacralReferinta from "@/assets/craniosacral_referinta_corectata.jpeg";
 import desenFractalReferinta from "@/assets/desen_fractal_referinta.jpeg";
+import sedimentiAsset from "@/assets/sedimenti.jpg.asset.json";
+import attesaAsset from "@/assets/attesa.jpg.asset.json";
+import serenitateAsset from "@/assets/serenitate.jpg.asset.json";
+import espressioniAsset from "@/assets/espressioni.jpg.asset.json";
+import religioneAsset from "@/assets/religione.jpg.asset.json";
+import oltreAsset from "@/assets/oltre.jpg.asset.json";
+import craniosacral_supportAsset from "@/assets/craniosacral_support.jpg.asset.json";
 import type { Copy } from "@/lib/i18n";
 
 /**
@@ -400,7 +407,7 @@ export const untitledLabel: Copy = {
 
 export const artworks: Artwork[] = [
   { id: "fa-01", src: fluid01, title: null, published: false, featured: false },
-  { id: "fa-02", src: acrilicSelectat01, originalSrc: fluid02, title: { ro: "Angoasă", en: "Anguish", it: "Angoscia" }, year: "2024", published: true, featured: true },
+  { id: "fa-02", src: acrilicSelectat01, originalSrc: fluid02, title: { ro: "Angoasă", en: "Anguish", it: "Angoscia" }, year: "2024", published: false, featured: false },
   { id: "fa-03", src: fluid03, title: null, published: false, featured: false },
   { id: "fa-04", src: fluid04, title: null, published: false, featured: false },
   { id: "fa-05", src: fluid05, title: null, published: false, featured: false },
@@ -417,7 +424,7 @@ export const artworks: Artwork[] = [
   { id: "fa-16", src: fluid16, title: null, published: false, featured: false },
   { id: "fa-17", src: fluid17, title: null, published: false, featured: false },
   { id: "fa-18", src: fluid18, title: null, published: false, featured: false },
-  { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: { ro: "Solitudine", en: "Solitude", it: "Isolamento" }, year: "2024", published: true, featured: true },
+  { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: { ro: "Solitudine", en: "Solitude", it: "Isolamento" }, year: "2024", published: false, featured: false },
   { id: "fa-20", src: fluid20, title: null, published: false, featured: false },
   { id: "fa-21", src: fluid21, title: null, published: false, featured: false },
   { id: "fa-22", src: acrilicSelectat03, originalSrc: fluid22, title: { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" }, year: "2024", published: true, featured: true },
@@ -586,6 +593,10 @@ export type Exhibition = {
   location?: Copy;
   text?: Copy;
   photo?: string;
+  supportingImages?: { src: string; title: Copy }[];
+  artworkIds?: string[];
+  /** Faithful original Italian text; unresolved handwriting is left explicit. */
+  impressions?: { text: string; date?: string }[];
   /** Link extern, doar dacă a fost furnizat de clientă. */
   link?: string;
   published: boolean;
@@ -593,12 +604,15 @@ export type Exhibition = {
 export type ExhibitionCategory = { slug: "personale" | "de-grup" | "internationale"; title: Copy; entries: Exhibition[] };
 export const exhibitionCategories: ExhibitionCategory[] = [
   { slug: "personale", title: { ro: "Expoziție personală", en: "Solo exhibition", it: "Mostra personale" }, entries: [
-    { id: "ex-2024-sedimenti", title: { ro: "„I sedimenti della Vita”", en: "“I sedimenti della Vita”", it: "«I sedimenti della Vita»" }, year: "2024", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2024/07/01/i-sedimenti-della-vita-mostra-personale-di-brindusa-nicolescu-a-cura-de-le-vie-delle-foto/", published: true },
+    { id: "ex-2024-sedimenti", impressions: [
+      { text: "Cara Brîndușa, sei una persona speciale e meravigliosa! Hai riempito l'Hotel Hilton di gioia e serenità. L'arte ti riempie il cuore e quindi, hai trasformato il tutto in un ricordo splendido! Con affetto" },
+      { text: "Uno splendido incontro in cui si sono incontrate arte, sentire, bellezza e [parola da confermare]. Un abbraccio con il cuore colmo di gioia per aver incontrato una persona splendida.", date: "Trieste, 8 luglio 2024" },
+    ], photo: sedimentiAsset.url, title: { ro: "„I sedimenti della Vita”", en: "“I sedimenti della Vita”", it: "«I sedimenti della Vita»" }, year: "2024", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2024/07/01/i-sedimenti-della-vita-mostra-personale-di-brindusa-nicolescu-a-cura-de-le-vie-delle-foto/", published: true },
   ] },
   { slug: "de-grup", title: { ro: "Expoziții de grup", en: "Group exhibitions", it: "Mostre collettive" }, entries: [
-    { id: "ex-2025-oltre", title: { ro: "„Oltre il Silenzio”", en: "“Oltre il Silenzio”", it: "«Oltre il Silenzio»" }, year: "2025", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2025/10/26/oltre-il-silenzio-2025-evento-benefico-a-favore-del-centro-antiviolenza-goap-di-trieste/", published: true },
-    { id: "ex-2025-espressioni", title: { ro: "„Espressioni a Confronto”", en: "“Espressioni a Confronto”", it: "«Espressioni a Confronto»" }, year: "2025", location: { ro: "Magazin 26, Trieste, Italia", en: "Magazin 26, Trieste, Italy", it: "Magazin 26, Trieste, Italia" }, link: "https://bora.la/2025/07/17/espressioni-a-confronto-quando-larte-fa-dialogare-il-mondo-a-trieste/", published: true },
-    { id: "ex-2026-golfo", title: { ro: "„I magici colori del nostro golfo”", en: "“I magici colori del nostro golfo”", it: "«I magici colori del nostro golfo»" }, year: "2026", location: { ro: "Sala Veruda Palazzo Costanzi, Trieste, Italia", en: "Sala Veruda Palazzo Costanzi, Trieste, Italy", it: "Sala Veruda Palazzo Costanzi, Trieste, Italia" }, link: "https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/", published: true },
+    { id: "ex-2025-oltre", supportingImages: [{ src: serenitateAsset.url, title: { ro: "Serenitate", en: "Serenitate", it: "Serenitate" } }], photo: oltreAsset.url, title: { ro: "„Oltre il Silenzio”", en: "“Oltre il Silenzio”", it: "«Oltre il Silenzio»" }, year: "2025", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2025/10/26/oltre-il-silenzio-2025-evento-benefico-a-favore-del-centro-antiviolenza-goap-di-trieste/", published: true },
+    { id: "ex-2025-espressioni", photo: espressioniAsset.url, title: { ro: "„Espressioni a Confronto”", en: "“Espressioni a Confronto”", it: "«Espressioni a Confronto»" }, year: "2025", location: { ro: "Magazin 26, Trieste, Italia", en: "Magazin 26, Trieste, Italy", it: "Magazin 26, Trieste, Italia" }, link: "https://bora.la/2025/07/17/espressioni-a-confronto-quando-larte-fa-dialogare-il-mondo-a-trieste/", published: true },
+    { id: "ex-2026-golfo", artworkIds: ["fa-19"], title: { ro: "„I magici colori del nostro golfo”", en: "“I magici colori del nostro golfo”", it: "«I magici colori del nostro golfo»" }, year: "2026", location: { ro: "Sala Veruda Palazzo Costanzi, Trieste, Italia", en: "Sala Veruda Palazzo Costanzi, Trieste, Italy", it: "Sala Veruda Palazzo Costanzi, Trieste, Italia" }, link: "https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/", published: true },
   ] },
   { slug: "internationale", title: { ro: "Expoziții internaționale", en: "International exhibitions", it: "Mostre internazionali" }, entries: [
     { id: "ex-2026-femailart", title: { ro: "„Fe-Mail-Art”", en: "“Fe-Mail-Art”", it: "«Fe-Mail-Art»" }, year: "2026", location: { ro: "Muzeul de Artă, Constanța, România", en: "Muzeul de Artă (Art Museum), Constanța, Romania", it: "Muzeul de Artă (Museo d'Arte), Costanza, Romania" }, photo: expozitieFemailart, published: true },
@@ -608,8 +622,8 @@ export const exhibitionCategories: ExhibitionCategory[] = [
 /** Lucrări oferite · secțiune secundară la finalul paginii Expoziții alese. */
 export const offeredWorksTitle: Copy = { ro: "Lucrări oferite", en: "Donated works", it: "Opere donate" };
 export const offeredWorks: Exhibition[] = [
-    { id: "of-2025-attesa", title: { ro: "„Il tempo dell'attesa”", en: "“Il tempo dell'attesa”", it: "«Il tempo dell'attesa»" }, year: "2025", location: { ro: "IRCCS Burlo Garofolo, Trieste, Italia", en: "IRCCS Burlo Garofolo, Trieste, Italy", it: "IRCCS Burlo Garofolo, Trieste, Italia" }, published: true },
-    { id: "of-2025-religione", title: { ro: "„La nuova religione”", en: "“La nuova religione”", it: "«La nuova religione»" }, year: "2025", location: { ro: "Accademia Cranio Sacrale, Trieste, Italia", en: "Accademia Cranio Sacrale, Trieste, Italy", it: "Accademia Cranio Sacrale, Trieste, Italia" }, published: true },
+    { id: "of-2025-attesa", photo: attesaAsset.url, title: { ro: "„Il tempo dell'attesa”", en: "“Il tempo dell'attesa”", it: "«Il tempo dell'attesa»" }, year: "2025", location: { ro: "IRCCS Burlo Garofolo, Trieste, Italia", en: "IRCCS Burlo Garofolo, Trieste, Italy", it: "IRCCS Burlo Garofolo, Trieste, Italia" }, published: true },
+    { id: "of-2025-religione", photo: religioneAsset.url, title: { ro: "„La nuova religione”", en: "“La nuova religione”", it: "«La nuova religione»" }, year: "2025", location: { ro: "Accademia Cranio Sacrale, Trieste, Italia", en: "Accademia Cranio Sacrale, Trieste, Italy", it: "Accademia Cranio Sacrale, Trieste, Italia" }, published: true },
 ];
 
 /** Povestea mea · linia de apartenență UAP (furnizată de clientă). */
@@ -690,6 +704,7 @@ export type ExternalWork = {
   /** Text scurt furnizat de clientă. */
   text: Copy;
   img: string;
+  supportingImages?: { src: string; alt: Copy }[];
   alt: Copy;
   /** Cadru fotografic (_crop_ ușor, din compoziția furnizată). */
   ratio: string;
@@ -710,6 +725,7 @@ export const externalWork: [ExternalWork, ExternalWork] = [
       it: "«Unisco alla sensibilità artistica un approccio dolce e intuitivo al corpo, creando spazi di presenza, ascolto e riconnessione con sé stessi.»",
     },
     img: craniosacralReferinta,
+    supportingImages: [{ src: craniosacral_supportAsset.url, alt: { ro: "Practică craniosacrală, cu fețele participanților estompate", en: "Craniosacral practice with participants’ faces blurred", it: "Pratica craniosacrale con i volti dei partecipanti sfocati" } }],
     alt: {
       ro: "Sesiune de terapie craniosacrală",
       en: "Craniosacral therapy session",

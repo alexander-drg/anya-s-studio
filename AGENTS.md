@@ -15,3 +15,5 @@
 - Picturi and Expoziții use nested nav children in `nav`; series pages share `ArtworkSeriesPage`, exhibitions share `ExhibitionCategoryPage`; old /galerie and /proiecte-artistice redirect.
 
 - Scope the conceptual statement’s italic font treatment to its own utility so navigation, headings, body text, and artwork metadata retain their typography.
+- Exhibition entries keep supporting images and impressions in shared content; artwork associations reference IDs so hidden gallery works retain their metadata in exhibition contexts.
+- Additional external-reference photos use shared supportingImages and only processed privacy-safe assets, never the unblurred source upload.
