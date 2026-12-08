@@ -715,9 +715,9 @@ export const externalWork: [ExternalWork, ExternalWork] = [
       en: "Craniosacral therapy session",
       it: "Sessione di terapia craniosacrale",
     },
-    // Compoziția furnizată de clientă, folosită fără decupaj.
-    ratio: "1147 / 928",
-    imgMaxW: "max-w-[26rem]",
+    // Compoziția furnizată de clientă; doar marginea stângă, cu scaunul negru, este decupată.
+    ratio: "699 / 614",
+    imgMaxW: "max-w-[24rem]",
   },
   {
     label: {
