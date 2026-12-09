@@ -17,7 +17,9 @@
 - [x] Integrate the brushes photo into the Contact split layout without a hero treatment or caption; preserve details and form
 - [x] Add moderate top spacing to the Picturi page so categories sit lower below the header; verify desktop and mobile
 - [x] Use the client's new craniosacral photo, cropped so the black chair stays out of frame; balance the two reference cards
-- [ ] Add supplied exhibition/donated-work photographs and transcribe two impressions
-- [ ] Add the supporting craniosacral photo with both requested faces blurred
-- [ ] Replace the two public acrylics once their supplied image mapping is confirmed
-- [ ] Verify updated exhibition pages, translations, and preserved artwork lightbox
+- [x] Add supplied exhibition/donated-work photographs and transcribe readable impression text
+- [ ] Confirm the unreadable word and signatures in the two impressions (awaiting client confirmation)
+- [x] Add the supporting craniosacral photo with both requested faces blurred
+- [ ] Replace the two public acrylics: all nine image uploads are accounted for elsewhere; awaiting identifiable Bucurie/Gioia and Duioșie/Tenerezza files or exact filenames
+- [x] Verify updated exhibition pages on desktop/mobile and preserve artwork lightbox
+- [x] Verify RO/EN/IT language switching after the preview refresh
