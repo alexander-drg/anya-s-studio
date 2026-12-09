@@ -18,7 +18,7 @@
 - [x] Add moderate top spacing to the Picturi page so categories sit lower below the header; verify desktop and mobile
 - [x] Use the client's new craniosacral photo, cropped so the black chair stays out of frame; balance the two reference cards
 - [x] Add supplied exhibition/donated-work photographs and transcribe readable impression text
-- [ ] Confirm the unreadable word and signatures in the two impressions (awaiting client confirmation)
+- [x] Omit the unreadable word and signatures from the two impressions; keep only clearly readable text
 - [x] Add the supporting craniosacral photo with both requested faces blurred
 - [ ] Replace the two public acrylics: all nine image uploads are accounted for elsewhere; awaiting identifiable Bucurie/Gioia and Duioșie/Tenerezza files or exact filenames
 - [x] Verify updated exhibition pages on desktop/mobile and preserve artwork lightbox

@@ -606,7 +606,7 @@ export const exhibitionCategories: ExhibitionCategory[] = [
   { slug: "personale", title: { ro: "Expoziție personală", en: "Solo exhibition", it: "Mostra personale" }, entries: [
     { id: "ex-2024-sedimenti", impressions: [
       { text: "Cara Brîndușa, sei una persona speciale e meravigliosa! Hai riempito l'Hotel Hilton di gioia e serenità. L'arte ti riempie il cuore e quindi, hai trasformato il tutto in un ricordo splendido! Con affetto" },
-      { text: "Uno splendido incontro in cui si sono incontrate arte, sentire, bellezza e [parola da confermare]. Un abbraccio con il cuore colmo di gioia per aver incontrato una persona splendida.", date: "Trieste, 8 luglio 2024" },
+      { text: "Uno splendido incontro in cui si sono incontrate arte, sentire, bellezza. Un abbraccio con il cuore colmo di gioia per aver incontrato una persona splendida.", date: "Trieste, 8 luglio 2024" },
     ], photo: sedimentiAsset.url, title: { ro: "„I sedimenti della Vita”", en: "“I sedimenti della Vita”", it: "«I sedimenti della Vita»" }, year: "2024", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2024/07/01/i-sedimenti-della-vita-mostra-personale-di-brindusa-nicolescu-a-cura-de-le-vie-delle-foto/", published: true },
   ] },
   { slug: "de-grup", title: { ro: "Expoziții de grup", en: "Group exhibitions", it: "Mostre collettive" }, entries: [

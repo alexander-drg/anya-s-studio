@@ -177,4 +177,15 @@ describe("focused exhibition update", () => {
       expect(externalWork[0].supportingImages?.map((image) => image.src)).not.toContain(work.photo);
     }
   });
+  it("keeps only clearly readable impression text, without the unconfirmed word or signatures", () => {
+    const impressions = entries.find((e) => e.id === "ex-2024-sedimenti")!.impressions!;
+    expect(impressions).toHaveLength(2);
+    for (const impression of impressions) {
+      expect(impression.text).not.toMatch(/[\[({]/);
+      expect(impression.text).not.toMatch(/\be\s*[.,]/);
+    }
+    expect(impressions[1]!.text).toBe(
+      "Uno splendido incontro in cui si sono incontrate arte, sentire, bellezza. Un abbraccio con il cuore colmo di gioia per aver incontrato una persona splendida.",
+    );
+  });
 });
