@@ -20,6 +20,6 @@
 - [x] Add supplied exhibition/donated-work photographs and transcribe readable impression text
 - [x] Omit the unreadable word and signatures from the two impressions; keep only clearly readable text
 - [x] Add the supporting craniosacral photo with both requested faces blurred
-- [ ] Replace the two public acrylics: all nine image uploads are accounted for elsewhere; awaiting identifiable Bucurie/Gioia and Duioșie/Tenerezza files or exact filenames
+- [x] Replace the two public acrylics with Bucurie/Gioia and Duioșie/Tenerezza
 - [x] Verify updated exhibition pages on desktop/mobile and preserve artwork lightbox
 - [x] Verify RO/EN/IT language switching after the preview refresh

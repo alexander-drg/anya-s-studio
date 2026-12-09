@@ -3,7 +3,7 @@ import { artworks, watercolors, graphics, fascinations, isFeatured, isPublished,
 
 describe("client-approved artwork years", () => {
   it("dates every public acrylic to 2024 in display order", () => {
-    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024"]);
+    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024", "2024", "2024"]);
   });
 
   it("dates watercolours to 2002, 2020, 2020 in their current order", () => {
@@ -22,6 +22,8 @@ describe("client-approved artwork years", () => {
 describe("artwork visibility", () => {
   it("keeps the approved acrylic titles in display order and all three languages", () => {
     expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.title)).toEqual([
+      { ro: "Duioșie", en: "Duioșie", it: "Tenerezza" },
+      { ro: "Bucurie", en: "Bucurie", it: "Gioia" },
       { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" },
     ]);
   });
@@ -33,9 +35,9 @@ describe("artwork visibility", () => {
   it("keeps Simbol at 100 by 120 cm", () => {
     expect(fascinationsSeriesInfo.size).toEqual({ ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" });
   });
-  it("removes Angoasă and Solitudine while replacement images await confirmation", () => {
+  it("shows Duioșie, Bucurie and Entuziasm in Acrilice instead of Solitudine and Angoasă", () => {
     const visible = sortArtworks(artworks.filter(isPublished)).map((a) => a.id);
-    expect(visible).toEqual(["fa-22"]);
+    expect(visible).toEqual(["ac-duiosie", "ac-bucurie", "fa-22"]);
   });
 
   it("publishes three watercolours and three graphic works", () => {
@@ -44,7 +46,7 @@ describe("artwork visibility", () => {
   });
 
   it("keeps hidden acrylics in the data", () => {
-    expect(artworks.length).toBe(30);
+    expect(artworks.length).toBe(32);
   });
 
   it("never features an unpublished work", () => {

@@ -37,6 +37,8 @@ import panzaClient06 from "@/assets/panza_client_06.jpeg";
 import acrilicSelectat01 from "@/assets/acrilic_selectat_01.jpeg";
 import acrilicSelectat02 from "@/assets/acrilic_selectat_02.jpeg";
 import acrilicSelectat03 from "@/assets/acrilic_selectat_03.jpeg";
+import bucurieAsset from "@/assets/acrilic_bucurie.jpeg.asset.json";
+import duiosieAsset from "@/assets/acrilic_duiosie.jpeg.asset.json";
 import acuarela01 from "@/assets/acuarela_01.jpeg";
 import acuarela02 from "@/assets/acuarela_02.jpeg";
 import acuarela03 from "@/assets/acuarela_03.jpeg";
@@ -427,6 +429,8 @@ export const artworks: Artwork[] = [
   { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: { ro: "Solitudine", en: "Solitude", it: "Isolamento" }, year: "2024", published: false, featured: false },
   { id: "fa-20", src: fluid20, title: null, published: false, featured: false },
   { id: "fa-21", src: fluid21, title: null, published: false, featured: false },
+  { id: "ac-duiosie", src: duiosieAsset.url, title: { ro: "Duioșie", en: "Duioșie", it: "Tenerezza" }, year: "2024", published: true, featured: true },
+  { id: "ac-bucurie", src: bucurieAsset.url, title: { ro: "Bucurie", en: "Bucurie", it: "Gioia" }, year: "2024", published: true, featured: true },
   { id: "fa-22", src: acrilicSelectat03, originalSrc: fluid22, title: { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" }, year: "2024", published: true, featured: true },
   { id: "fa-23", src: fluid23, title: null, published: false, featured: false },
   { id: "fa-24", src: fluid24, title: null, published: false, featured: false },
@@ -759,7 +763,7 @@ export const externalWork: [ExternalWork, ExternalWork] = [
 ];
 
 /** Ordinea de afișare a lucrărilor publicate (ordinea trimisă de clientă). Restul urmează ordinea din listă. */
-export const artworkOrder = ["fa-19", "fa-02", "fa-22"];
+export const artworkOrder = ["ac-duiosie", "ac-bucurie", "fa-22"];
 const orderIndex = (a: Artwork) => {
   const i = artworkOrder.indexOf(a.id);
   return i === -1 ? artworkOrder.length : i;
