@@ -3,7 +3,7 @@ import { artworks, watercolors, graphics, fascinations, isFeatured, isPublished,
 
 describe("client-approved artwork years", () => {
   it("dates every public acrylic to 2024 in display order", () => {
-    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024", "2024", "2024"]);
+    expect(sortArtworks(artworks.filter(isPublished)).map((a) => a.year)).toEqual(["2024", "2024", "2024", "2024", "2024"]);
   });
 
   it("dates watercolours to 2002, 2020, 2020 in their current order", () => {
@@ -15,7 +15,7 @@ describe("client-approved artwork years", () => {
   });
 
   it("dates the displayed Fascinații work to 2026", () => {
-    expect(fascinations.filter(isPublished).map((a) => a.year)).toEqual(["2026"]);
+    expect(fascinations.find((a) => a.id === "fasc-01")?.year).toBe("2026");
   });
 });
 
@@ -25,6 +25,8 @@ describe("artwork visibility", () => {
       { ro: "Duioșie", en: "Duioșie", it: "Tenerezza" },
       { ro: "Bucurie", en: "Bucurie", it: "Gioia" },
       { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" },
+      { ro: "Solitudine", en: "Solitude", it: "Isolamento" },
+      { ro: "Serenitate", en: "Serenitate", it: "Serenitate" },
     ]);
   });
 
@@ -33,11 +35,11 @@ describe("artwork visibility", () => {
   });
 
   it("keeps Simbol at 100 by 120 cm", () => {
-    expect(fascinationsSeriesInfo.size).toEqual({ ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" });
+    expect(fascinations.find((a) => a.id === "fasc-01")?.size).toEqual({ ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" });
   });
-  it("shows Duioșie, Bucurie and Entuziasm in Acrilice instead of Solitudine and Angoasă", () => {
+  it("shows the approved circles in Acrilice, with Angoasă still hidden", () => {
     const visible = sortArtworks(artworks.filter(isPublished)).map((a) => a.id);
-    expect(visible).toEqual(["ac-duiosie", "ac-bucurie", "fa-22"]);
+    expect(visible).toEqual(["ac-duiosie", "ac-bucurie", "fa-22", "fa-19", "ac-serenitate"]);
   });
 
   it("publishes three watercolours and three graphic works", () => {
@@ -46,7 +48,7 @@ describe("artwork visibility", () => {
   });
 
   it("keeps hidden acrylics in the data", () => {
-    expect(artworks.length).toBe(32);
+    expect(artworks.length).toBe(33);
   });
 
   it("never features an unpublished work", () => {
@@ -148,13 +150,14 @@ describe("client-supplied artwork metadata", () => {
 
 describe("focused exhibition update", () => {
   const entries = exhibitionCategories.flatMap((category) => category.entries);
-  it("preserves Solitudine dated 2024 in the 2026 Golfo exhibition, not in Acrylics", () => {
+  it("moves Solitudine to Acrylics while preserving the 2026 Golfo exhibition and link", () => {
     const work = artworks.find((a) => a.id === "fa-19");
     const exhibition = entries.find((e) => e.id === "ex-2026-golfo");
     expect(work?.year).toBe("2024");
-    expect(work?.published).toBe(false);
+    expect(work?.published).toBe(true);
+    expect(work?.featured).toBe(false);
     expect(exhibition?.year).toBe("2026");
-    expect(exhibition?.artworkIds).toEqual(["fa-19"]);
+    expect(exhibition?.artworkIds).toBeUndefined();
     expect(exhibition?.link).toBe("https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/");
   });
   it("retains Angoasă and its image for future reuse", () => {
@@ -164,12 +167,12 @@ describe("focused exhibition update", () => {
     expect(work?.src).toBeTruthy();
     expect(work?.title?.ro).toBe("Angoasă");
   });
-  it("associates Serenitate only with Oltre, without invented artwork metadata", () => {
-    const image = entries.find((e) => e.id === "ex-2025-oltre")?.supportingImages?.[0];
-    expect(image?.title.ro).toBe("Serenitate");
-    expect(image).not.toHaveProperty("year");
-    expect(image).not.toHaveProperty("size");
-    expect(entries.filter((e) => e.supportingImages?.length).map((e) => e.id)).toEqual(["ex-2025-oltre"]);
+  it("moves Serenitate from the Oltre exhibition display into Acrylics", () => {
+    const work = artworks.find((a) => a.id === "ac-serenitate");
+    expect(work?.title?.ro).toBe("Serenitate");
+    expect(work?.published).toBe(true);
+    expect(work?.featured).toBe(false);
+    expect(entries.find((e) => e.id === "ex-2025-oltre")?.supportingImages).toBeUndefined();
   });
   it("keeps donated photos distinct and outside the craniosacral reference", () => {
     expect(offeredWorks.every((e) => Boolean(e.photo))).toBe(true);
@@ -189,5 +192,22 @@ describe("focused exhibition update", () => {
     expect(impressions[1]!.text).toBe(
       "Uno splendido incontro in cui si sono incontrate arte, sentire, bellezza. Un abbraccio con il cuore colmo di gioia per aver incontrato una persona splendida.",
     );
+  });
+});
+
+describe("December gallery follow-up", () => {
+  it("keeps exactly the original three featured paintings on the homepage", () => {
+    expect(sortArtworks(artworks.filter(isFeatured)).map((a) => a.id)).toEqual(["ac-duiosie", "ac-bucurie", "fa-22"]);
+  });
+
+  it("publishes the new supplied painting in Fascinații without borrowing Simbol metadata", () => {
+    const work = fascinations.find((a) => a.id === "fasc-02");
+    expect(work?.published).toBe(true);
+    expect(work?.src).toContain("fascinatie_noua.jpeg");
+    expect(work?.title).toBeNull();
+    expect(work?.size).toBeUndefined();
+    expect(fascinationsSeriesInfo.size).toBeUndefined();
+    expect(work?.year).toBeUndefined();
+    expect(work?.technique).toBeNull();
   });
 });

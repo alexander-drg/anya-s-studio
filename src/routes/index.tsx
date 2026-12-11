@@ -76,17 +76,7 @@ function Home() {
         </div>
       </section>
 
-      <section id="introducere" className="page-shell section-space-compact">
-        <Reveal className="max-w-xl border-t border-border pt-6">
-          <ConceptLine />
-          <Link to="/despre" className="label-xs quiet-link mt-5 inline-block">
-            {t({ ro: "Povestea mea", en: "My story", it: "La mia storia" })} →
-          </Link>
-        </Reveal>
-      </section>
-
-
-      <section className="page-shell section-space">
+      <section id="introducere" className="page-shell section-space">
         <Reveal className="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
           <div>
             <p className="label-xs">{t(seriesInfo.title)}</p>

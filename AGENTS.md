@@ -17,3 +17,4 @@
 - Scope the conceptual statement’s italic font treatment to its own utility so navigation, headings, body text, and artwork metadata retain their typography.
 - Exhibition entries keep supporting images and impressions in shared content; artwork associations reference IDs so hidden gallery works retain their metadata in exhibition contexts.
 - Additional external-reference photos use shared supportingImages and only processed privacy-safe assets, never the unblurred source upload.
+- Store dimensions on individual works in mixed artwork series, and allow explicit null techniques to omit unconfirmed metadata rather than inherit it.

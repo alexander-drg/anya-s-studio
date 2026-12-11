@@ -23,3 +23,9 @@
 - [x] Replace the two public acrylics with Bucurie/Gioia and Duioșie/Tenerezza
 - [x] Verify updated exhibition pages on desktop/mobile and preserve artwork lightbox
 - [x] Verify RO/EN/IT language switching after the preview refresh
+
+- [x] Move Serenitate and Solitudine from exhibition displays into Acrilice, preserving the three featured works
+- [x] Add the newly supplied painting to Fascinații without guessing missing metadata
+- [x] Use the brushes photo as a lightly blurred Contact background beneath the text and working form
+- [x] Remove the first homepage conceptual statement and its Povestea mea link; verify all affected pages
+- [ ] Add the new Fascinații painting’s dimensions (awaiting client confirmation)

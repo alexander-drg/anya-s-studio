@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/ui/button";
 import { untitledLabel, type Artwork, type SeriesInfo } from "@/content/site";
 import { useT, type Copy } from "@/lib/i18n";
 
@@ -28,6 +29,10 @@ export function ArtworkSeriesPage({
 
   /** Dimensiunile lucrării prevalează asupra celor ale seriei. */
   const sizeOf = (a: Artwork) => a.size ?? series.size;
+  const techniqueOf = (a: Artwork) => a.technique === null ? null : a.technique ?? series.technique;
+  const techniqueLongOf = (a: Artwork) => a.techniqueLong === null ? null : a.techniqueLong ?? series.techniqueLong;
+  const openSize = open ? sizeOf(open) : undefined;
+  const openTechnique = open ? techniqueLongOf(open) : null;
 
   return (
     <div className="page-shell pb-20">
@@ -55,13 +60,14 @@ export function ArtworkSeriesPage({
         <div className="mt-7 grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
           {works.map((a, i) => {
             const size = sizeOf(a);
+            const technique = techniqueOf(a);
             return (
               <Reveal key={a.id} delay={(i % 3) * 70}>
-                <button type="button" onClick={() => setOpen(a)} className="group block w-full text-left">
+                <Button variant="link" type="button" onClick={() => setOpen(a)} className="group block h-auto w-full whitespace-normal p-0 text-left font-normal hover:no-underline">
                   <div className="img-zoom aspect-square overflow-hidden">
                     <img
                       src={a.src}
-                      alt={t(series.technique)}
+                      alt={a.title ? t(a.title) : t(untitledLabel)}
                       loading="lazy"
                       className="h-full w-full object-contain"
                     />
@@ -69,10 +75,10 @@ export function ArtworkSeriesPage({
                   <p className="mt-3 font-serif text-lg font-light">
                     {a.title ? t(a.title) : t(untitledLabel)}
                   </p>
-                  <p className="label-xs mt-1">{t(series.technique)}</p>
+                  {technique && <p className="label-xs mt-1">{t(technique)}</p>}
                   {size && <p className="label-xs mt-1">{t(size)}</p>}
                   {a.year && <p className="label-xs mt-1">{a.year}</p>}
-                </button>
+                </Button>
               </Reveal>
             );
           })}
@@ -90,14 +96,15 @@ export function ArtworkSeriesPage({
           role="dialog"
           aria-modal="true"
         >
-          <button
+          <Button
+            variant="link"
             type="button"
             onClick={() => setOpen(null)}
             aria-label="Închide"
-            className="label-xs absolute top-6 right-6 z-10"
+            className="label-xs absolute top-6 right-6 z-10 h-auto p-0"
           >
             Închide ✕
-          </button>
+          </Button>
           <figure
             className="flex max-h-full w-full max-w-4xl flex-col items-center"
             onClick={(e) => e.stopPropagation()}
@@ -111,8 +118,8 @@ export function ArtworkSeriesPage({
               <p className="font-serif text-xl font-light">
                 {open.title ? t(open.title) : t(untitledLabel)}
               </p>
-              <p className="label-xs mt-3">{t(series.techniqueLong)}</p>
-              {sizeOf(open) && <p className="label-xs">{t(sizeOf(open)!)}</p>}
+              {openTechnique && <p className="label-xs mt-3">{t(openTechnique)}</p>}
+              {openSize && <p className="label-xs">{t(openSize)}</p>}
               {open.year && <p className="label-xs">{open.year}</p>}
               {series.place && <p className="label-xs">{t(series.place)}</p>}
             </figcaption>

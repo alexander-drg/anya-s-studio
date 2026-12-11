@@ -136,6 +136,21 @@
   }
 }
 
+/* A translucent paper veil keeps Contact legible over the softly blurred photo. */
+.contact-photo-veil {
+  background: color-mix(in oklab, var(--background) 84%, transparent);
+}
+
+.contact-composition .label-xs,
+.contact-composition .text-muted-foreground {
+  color: var(--foreground);
+}
+
+.contact-composition input,
+.contact-composition textarea {
+  border-color: var(--foreground);
+}
+
 @utility page-shell {
   width: 100%;
   max-width: 110rem;

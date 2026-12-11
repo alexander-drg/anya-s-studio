@@ -43,6 +43,7 @@ import acuarela01 from "@/assets/acuarela_01.jpeg";
 import acuarela02 from "@/assets/acuarela_02.jpeg";
 import acuarela03 from "@/assets/acuarela_03.jpeg";
 import fascinatieSimbol from "@/assets/fascinatie_simbol.jpeg";
+import fascinatieNoua from "@/assets/fascinatie_noua.jpeg.asset.json";
 import grafica01 from "@/assets/grafica_01.jpeg";
 import grafica02 from "@/assets/grafica_02.jpeg";
 import grafica03 from "@/assets/grafica_03.jpeg";
@@ -380,6 +381,9 @@ export type Artwork = {
   originalSrc?: string;
   /** Dimensiunile lucrării, dacă au fost furnizate de clientă. */
   size?: Copy;
+  /** null omits an unconfirmed technique instead of inheriting the series. */
+  technique?: Copy | null;
+  techniqueLong?: Copy | null;
   /** Anul lucrării, dacă a fost confirmat. */
   year?: string;
 };
@@ -426,11 +430,12 @@ export const artworks: Artwork[] = [
   { id: "fa-16", src: fluid16, title: null, published: false, featured: false },
   { id: "fa-17", src: fluid17, title: null, published: false, featured: false },
   { id: "fa-18", src: fluid18, title: null, published: false, featured: false },
-  { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: { ro: "Solitudine", en: "Solitude", it: "Isolamento" }, year: "2024", published: false, featured: false },
+  { id: "fa-19", src: acrilicSelectat02, originalSrc: fluid19, title: { ro: "Solitudine", en: "Solitude", it: "Isolamento" }, year: "2024", published: true, featured: false },
   { id: "fa-20", src: fluid20, title: null, published: false, featured: false },
   { id: "fa-21", src: fluid21, title: null, published: false, featured: false },
   { id: "ac-duiosie", src: duiosieAsset.url, title: { ro: "Duioșie", en: "Duioșie", it: "Tenerezza" }, year: "2024", published: true, featured: true },
   { id: "ac-bucurie", src: bucurieAsset.url, title: { ro: "Bucurie", en: "Bucurie", it: "Gioia" }, year: "2024", published: true, featured: true },
+  { id: "ac-serenitate", src: serenitateAsset.url, title: { ro: "Serenitate", en: "Serenitate", it: "Serenitate" }, year: "2024", published: true, featured: false },
   { id: "fa-22", src: acrilicSelectat03, originalSrc: fluid22, title: { ro: "Entuziasm", en: "Enthusiasm", it: "Entusiasmo" }, year: "2024", published: true, featured: true },
   { id: "fa-23", src: fluid23, title: null, published: false, featured: false },
   { id: "fa-24", src: fluid24, title: null, published: false, featured: false },
@@ -524,7 +529,6 @@ export const fascinationsSeriesInfo: SeriesInfo = {
   title: { ro: "Fascinații", en: "Fascinations", it: "Fascinazioni" },
   technique: { ro: "Ulei pe pânză", en: "Oil on canvas", it: "Olio su tela" },
   techniqueLong: { ro: "Ulei pe pânză", en: "Oil on canvas", it: "Olio su tela" },
-  size: { ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" },
   intro: {
     ro: "„Sunt lucruri care mă atrag fără să știu imediat de ce. O formă, o culoare, un detaliu. Le privesc, mă privesc și jocul începe.”",
     en: "“There are things that draw me in without my knowing right away why. A shape, a colour, a detail. I look at them, I look at myself, and the game begins.”",
@@ -537,7 +541,17 @@ export const fascinations: Artwork[] = [
     id: "fasc-01",
     src: fascinatieSimbol,
     title: { ro: "Simbol", en: "Simbol", it: "Simbol" },
+    size: { ro: "100 × 120 cm", en: "100 × 120 cm", it: "100 × 120 cm" },
     year: "2026",
+    published: true,
+    featured: false,
+  },
+  {
+    id: "fasc-02",
+    src: fascinatieNoua.url,
+    title: null,
+    technique: null,
+    techniqueLong: null,
     published: true,
     featured: false,
   },
@@ -614,9 +628,9 @@ export const exhibitionCategories: ExhibitionCategory[] = [
     ], photo: sedimentiAsset.url, title: { ro: "„I sedimenti della Vita”", en: "“I sedimenti della Vita”", it: "«I sedimenti della Vita»" }, year: "2024", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2024/07/01/i-sedimenti-della-vita-mostra-personale-di-brindusa-nicolescu-a-cura-de-le-vie-delle-foto/", published: true },
   ] },
   { slug: "de-grup", title: { ro: "Expoziții de grup", en: "Group exhibitions", it: "Mostre collettive" }, entries: [
-    { id: "ex-2025-oltre", supportingImages: [{ src: serenitateAsset.url, title: { ro: "Serenitate", en: "Serenitate", it: "Serenitate" } }], photo: oltreAsset.url, title: { ro: "„Oltre il Silenzio”", en: "“Oltre il Silenzio”", it: "«Oltre il Silenzio»" }, year: "2025", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2025/10/26/oltre-il-silenzio-2025-evento-benefico-a-favore-del-centro-antiviolenza-goap-di-trieste/", published: true },
+    { id: "ex-2025-oltre", photo: oltreAsset.url, title: { ro: "„Oltre il Silenzio”", en: "“Oltre il Silenzio”", it: "«Oltre il Silenzio»" }, year: "2025", location: { ro: "Hilton, Trieste, Italia", en: "Hilton, Trieste, Italy", it: "Hilton, Trieste, Italia" }, link: "https://www.leviedellefoto.it/2025/10/26/oltre-il-silenzio-2025-evento-benefico-a-favore-del-centro-antiviolenza-goap-di-trieste/", published: true },
     { id: "ex-2025-espressioni", photo: espressioniAsset.url, title: { ro: "„Espressioni a Confronto”", en: "“Espressioni a Confronto”", it: "«Espressioni a Confronto»" }, year: "2025", location: { ro: "Magazin 26, Trieste, Italia", en: "Magazin 26, Trieste, Italy", it: "Magazin 26, Trieste, Italia" }, link: "https://bora.la/2025/07/17/espressioni-a-confronto-quando-larte-fa-dialogare-il-mondo-a-trieste/", published: true },
-    { id: "ex-2026-golfo", artworkIds: ["fa-19"], title: { ro: "„I magici colori del nostro golfo”", en: "“I magici colori del nostro golfo”", it: "«I magici colori del nostro golfo»" }, year: "2026", location: { ro: "Sala Veruda Palazzo Costanzi, Trieste, Italia", en: "Sala Veruda Palazzo Costanzi, Trieste, Italy", it: "Sala Veruda Palazzo Costanzi, Trieste, Italia" }, link: "https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/", published: true },
+    { id: "ex-2026-golfo", title: { ro: "„I magici colori del nostro golfo”", en: "“I magici colori del nostro golfo”", it: "«I magici colori del nostro golfo»" }, year: "2026", location: { ro: "Sala Veruda Palazzo Costanzi, Trieste, Italia", en: "Sala Veruda Palazzo Costanzi, Trieste, Italy", it: "Sala Veruda Palazzo Costanzi, Trieste, Italia" }, link: "https://bora.la/2026/01/29/i-magici-colori-del-nostro-golfo-mostra-darte-contemporanea/", published: true },
   ] },
   { slug: "internationale", title: { ro: "Expoziții internaționale", en: "International exhibitions", it: "Mostre internazionali" }, entries: [
     { id: "ex-2026-femailart", title: { ro: "„Fe-Mail-Art”", en: "“Fe-Mail-Art”", it: "«Fe-Mail-Art»" }, year: "2026", location: { ro: "Muzeul de Artă, Constanța, România", en: "Muzeul de Artă (Art Museum), Constanța, Romania", it: "Muzeul de Artă (Museo d'Arte), Costanza, Romania" }, photo: expozitieFemailart, published: true },
