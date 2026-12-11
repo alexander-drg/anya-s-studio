@@ -549,7 +549,9 @@ export const fascinations: Artwork[] = [
   {
     id: "fasc-02",
     src: fascinatieNoua.url,
-    title: null,
+    // Titlul aprobat de clientă: „Sentimente". EN/IT păstrează titlul în română (netradus).
+    title: { ro: "Sentimente", en: "Sentimente", it: "Sentimente" },
+    size: { ro: "150 × 120 cm", en: "150 × 120 cm", it: "150 × 120 cm" },
     technique: null,
     techniqueLong: null,
     published: true,

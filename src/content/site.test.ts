@@ -200,12 +200,12 @@ describe("December gallery follow-up", () => {
     expect(sortArtworks(artworks.filter(isFeatured)).map((a) => a.id)).toEqual(["ac-duiosie", "ac-bucurie", "fa-22"]);
   });
 
-  it("publishes the new supplied painting in Fascinații without borrowing Simbol metadata", () => {
+  it('publishes the new supplied painting in Fascinații as „Sentimente", 150 × 120 cm', () => {
     const work = fascinations.find((a) => a.id === "fasc-02");
     expect(work?.published).toBe(true);
     expect(work?.src).toContain("fascinatie_noua.jpeg");
-    expect(work?.title).toBeNull();
-    expect(work?.size).toBeUndefined();
+    expect(work?.title).toEqual({ ro: "Sentimente", en: "Sentimente", it: "Sentimente" });
+    expect(work?.size).toEqual({ ro: "150 × 120 cm", en: "150 × 120 cm", it: "150 × 120 cm" });
     expect(fascinationsSeriesInfo.size).toBeUndefined();
     expect(work?.year).toBeUndefined();
     expect(work?.technique).toBeNull();

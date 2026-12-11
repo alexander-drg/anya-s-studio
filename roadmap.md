@@ -28,4 +28,4 @@
 - [x] Add the newly supplied painting to Fascinații without guessing missing metadata
 - [x] Use the brushes photo as a lightly blurred Contact background beneath the text and working form
 - [x] Remove the first homepage conceptual statement and its Povestea mea link; verify all affected pages
-- [ ] Add the new Fascinații painting’s dimensions (awaiting client confirmation)
+- [x] Add the new Fascinații painting’s dimensions (awaiting client confirmation)
